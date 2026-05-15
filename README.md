@@ -7,230 +7,229 @@
 ![No Dependencies](https://img.shields.io/badge/No%20Dependencies-zero-51cf66?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-cc5de8?style=for-the-badge)
 
-**Aplikasi log viewer berbasis browser — ringan, cepat, tanpa instalasi.**  
-Buka langsung `index.html` di browser. Tidak butuh server, tidak butuh internet.
+**A browser-based log viewer — lightweight, fast, and zero installation required.**  
+Just open `index.html` in your browser. No server, no internet connection needed.
 
-[Fitur](#-fitur) · [Cara Pakai](#-cara-pakai) · [AI Ask](#-ai-ask) · [Shortcut](#%EF%B8%8F-keyboard-shortcuts) · [Format File](#-format-yang-didukung)
+[Features](#-features) · [Getting Started](#-getting-started) · [AI Ask](#-ai-ask) · [Shortcuts](#%EF%B8%8F-keyboard-shortcuts) · [Supported Formats](#-supported-formats)
 
 </div>
 
 ---
 
-## ✨ Fitur
+## ✨ Features
 
 ### 📄 Log Viewer
-- **Virtual scrolling** — mulus hingga **2 juta+ baris** tanpa lag
-- **Multi-tab** — buka banyak file sekaligus, navigasi dengan `⌘[` / `⌘]`
-- **Deteksi level otomatis** — `FATAL` `ERROR` `WARN` `INFO` `DEBUG` `TRACE` `SIP`
-- **Color-coded** per level untuk keterbacaan cepat
-- **Nomor baris** sticky, highlight baris saat diklik
+- **Virtual scrolling** — smooth rendering of **2 million+ lines** without lag
+- **Multi-tab** — open multiple files simultaneously, navigate with `⌘[` / `⌘]`
+- **Auto level detection** — `FATAL` `ERROR` `WARN` `INFO` `DEBUG` `TRACE` `SIP`
+- **Color-coded** per log level for instant readability
+- **Sticky line numbers**, click any line to highlight it
 
 ### 🔍 Search & Filter
-- Search real-time dengan debounce — **regex** dan **case-sensitive** didukung
-- Filter per log level dengan badge count
-- Navigasi hasil dengan `▲` `▼` atau `Shift+Enter` / `Enter`
-- Sidebar hasil pencarian dengan konteks baris
+- Real-time search with debounce — supports **regex** and **case-sensitive** modes
+- Filter by log level with live count badges
+- Navigate results with `▲` `▼` or `Shift+Enter` / `Enter`
+- Sidebar search results panel with line context
 
-### 📦 Format File
-| Format | Keterangan |
-|--------|-----------|
-| `.log` `.txt` `.out` | File teks biasa |
-| `.gz` | CUCM calllogs — dekompresi langsung di browser |
-| `.zip` | Ekstrak otomatis, semua file di dalamnya dibuka sekaligus |
-| **Folder** | Drag & drop seluruh folder, semua file diproses |
+### 📦 File Formats
+| Format | Description |
+|--------|-------------|
+| `.log` `.txt` `.out` | Plain text files |
+| `.gz` | CUCM calllogs — decompressed directly in the browser |
+| `.zip` | Auto-extracted, all files opened as separate tabs |
+| **Folder** | Drag & drop an entire folder, all files processed at once |
 
 ### 📡 SIP Protocol Support
-- Deteksi otomatis pesan SIP: `INVITE` `ACK` `BYE` `CANCEL` `REGISTER` dll.
-- **SIP Flow Analyzer** — diagram sequence call lengkap (seperti Wireshark)
-- Filter per SIP method dan response code (1xx–6xx)
-- SIP Detail Panel dengan statistik method & kode
+- Auto-detection of SIP messages: `INVITE` `ACK` `BYE` `CANCEL` `REGISTER` etc.
+- **SIP Flow Analyzer** — full call sequence diagram (Wireshark-style)
+- Filter by SIP method and response code class (1xx–6xx)
+- SIP Detail Panel with method & response code statistics
 
 ### 🤖 AI Ask
-- Klik kanan baris log → **Tanya AI tentang baris ini**
-- Mendukung 5 provider: DeepSeek, Groq, OpenAI, OpenRouter, Custom
-- Test koneksi dengan satu klik
-- Tampilkan reasoning process (model R1)
-- [Lihat detail →](#-ai-ask)
+- Right-click any log line → **Ask AI about this line**
+- Supports 5 AI providers with one-click connection testing
+- Shows reasoning process for R1-style models
+- [See details →](#-ai-ask)
 
-### 💾 Cache Persistent
-- File log tersimpan otomatis di **IndexedDB** browser (max 120 MB/file)
-- API key & settings tersimpan di **localStorage**
-- Banner restore otomatis saat dibuka ulang
+### 💾 Persistent Cache
+- Log files auto-saved to browser **IndexedDB** (up to 120 MB per file)
+- API keys & settings persisted in **localStorage**
+- Auto restore banner on next visit
 
 ---
 
-## 🚀 Cara Pakai
+## 🚀 Getting Started
 
-### 1. Buka Aplikasi
+### 1. Open the App
 
 ```bash
-# Clone repo
-git clone https://github.com/USERNAME/logviewer.git
+# Clone the repo
+git clone https://github.com/mbieyasid/logviewer.git
 cd logviewer
 
-# Opsi A — buka langsung di browser
+# Option A — open directly in browser
 open index.html
 
-# Opsi B — launch sebagai app Chrome (macOS, tampilan mirip native app)
+# Option B — launch as a Chrome app (macOS, native app feel)
 chmod +x launch.sh && ./launch.sh
 ```
 
-### 2. Buka File Log
+### 2. Open a Log File
 
-| Cara | Keterangan |
-|------|-----------|
-| Drag & drop | Seret file / folder / ZIP ke area utama |
-| Tombol **Open ▾** | Pilih File, Folder, ZIP, atau GZ |
+| Method | Description |
+|--------|-------------|
+| Drag & drop | Drop a file, folder, ZIP, or GZ onto the main area |
+| **Open ▾** button | Choose File, Folder, ZIP, or GZ from the titlebar |
 | `⌘O` | Keyboard shortcut |
 
-### 3. Filter & Cari
+### 3. Filter & Search
 
-1. Klik tombol level (`ERROR`, `WARN`, dll.) untuk filter
-2. Tekan `⌘F` dan ketik keyword
-3. Gunakan `.*` untuk regex, `Aa` untuk case-sensitive
-4. `Enter` / `Shift+Enter` untuk navigasi antar hasil
+1. Click a level button (`ERROR`, `WARN`, etc.) to filter by log level
+2. Press `⌘F` and type a keyword to search
+3. Toggle `.*` for regex or `Aa` for case-sensitive matching
+4. Use `Enter` / `Shift+Enter` to jump between results
 
 ---
 
 ## 🤖 AI Ask
 
-Fitur untuk memahami baris log yang membingungkan langsung dari aplikasi.
+Understand confusing log lines instantly without leaving the app.
 
-### Cara Menggunakan
+### How to Use
 
-1. **Klik kanan** pada baris log → **Tanya AI tentang baris ini**  
-   _atau_ klik baris (highlight) → tekan **🤖 Ask AI** di titlebar
+1. **Right-click** any log line → **Ask AI about this line**  
+   _or_ click a line to highlight it → press **🤖 Ask AI** in the titlebar
 
-2. Panel AI muncul dari kanan
+2. The AI panel slides in from the right
 
-3. Ketik pertanyaan (opsional), atau langsung tekan **✨ Tanya AI**
+3. Type a question (optional), then press **✨ Ask AI**
 
-4. Jawaban muncul langsung di panel
+4. The answer appears directly in the panel
 
-### Provider yang Didukung
+### Supported Providers
 
-| Provider | CORS Browser | Model Unggulan | Gratis? |
-|----------|:-----------:|----------------|:-------:|
-| 🔷 **DeepSeek** | ❓ | V3 Chat, R1 Reasoner | ✅ (terbatas) |
+| Provider | Browser CORS | Top Models | Free? |
+|----------|:-----------:|------------|:-----:|
+| 🔷 **DeepSeek** | ❓ | V3 Chat, R1 Reasoner | ✅ (limited) |
 | ⚡ **Groq** | ✅ | Llama 3.3 70B, Mixtral | ✅ |
 | 🟢 **OpenAI** | ❌ | GPT-4o, GPT-4o Mini | ❌ |
 | 🌐 **OpenRouter** | ✅ | DeepSeek V3 Free, Gemini 2.0 Flash Free | ✅ |
-| ⚙ **Custom** | Tergantung | Ollama, LM Studio, dll. | ✅ |
+| ⚙ **Custom** | Depends | Ollama, LM Studio, etc. | ✅ |
 
-> **Rekomendasi:** Gunakan **Groq** (gratis, CORS native, sangat cepat) atau **OpenRouter** (banyak model gratis termasuk DeepSeek & Gemini).
+> **Recommendation:** Use **Groq** (free, native CORS, very fast) or **OpenRouter** (access to many free models including DeepSeek & Gemini).
 
-### Konfigurasi Provider
+### Configure a Provider
 
-Klik **⚙** di panel AI → modal konfigurasi terbuka:
+Click **⚙** in the AI panel → configuration modal opens:
 
-1. Pilih **provider** di sidebar kiri
-2. Isi **API key**
-3. Pilih **model**
-4. Klik **🔌 Test Koneksi** — verifikasi langsung
-5. Klik **💾 Simpan & Aktifkan**
+1. Select a **provider** from the left sidebar
+2. Enter your **API key**
+3. Choose a **model**
+4. Click **🔌 Test Connection** to verify
+5. Click **💾 Save & Activate**
 
-### Setup Cepat — Groq (Gratis)
-
-```
-1. Daftar di https://console.groq.com
-2. API Keys → Create API Key
-3. Di LogVault: ⚙ → pilih Groq → paste key → Test → Simpan
-```
-
-### Setup Cepat — OpenRouter (Banyak model gratis)
+### Quick Setup — Groq (Free)
 
 ```
-1. Daftar di https://openrouter.ai
-2. Keys → Create Key
-3. Di LogVault: ⚙ → pilih OpenRouter → paste key → pilih model Free → Simpan
+1. Sign up at https://console.groq.com
+2. Go to API Keys → Create API Key
+3. In LogVault: ⚙ → select Groq → paste key → Test → Save
+```
+
+### Quick Setup — OpenRouter (Many free models)
+
+```
+1. Sign up at https://openrouter.ai
+2. Go to Keys → Create Key
+3. In LogVault: ⚙ → select OpenRouter → paste key → choose a Free model → Save
 ```
 
 ---
 
 ## ⌨️ Keyboard Shortcuts
 
-| Shortcut | Aksi |
-|----------|------|
-| `⌘O` | Buka file |
-| `⌘F` | Fokus search |
-| `⌘W` | Tutup tab aktif |
+| Shortcut | Action |
+|----------|--------|
+| `⌘O` | Open file |
+| `⌘F` | Focus search |
+| `⌘W` | Close active tab |
 | `⌘B` | Toggle sidebar |
-| `⌘[` | Tab sebelumnya |
-| `⌘]` | Tab berikutnya |
-| `Enter` | Hasil search berikutnya |
-| `Shift+Enter` | Hasil search sebelumnya |
-| `Escape` | Hapus search |
+| `⌘[` | Previous tab |
+| `⌘]` | Next tab |
+| `Enter` | Next search result |
+| `Shift+Enter` | Previous search result |
+| `Escape` | Clear search |
 
 ---
 
-## 📁 Format yang Didukung
+## 📁 Supported Formats
 
-### File Teks
+### Text Files
 `.log` `.txt` `.out` `.trace` `.err` `.debug` `.csv` `.json` `.xml` `.yaml` `.conf` `.cfg` `.ini`
 
-### File Terkompresi
-- **`.gz`** — dekompresi via `DecompressionStream` API (Chrome 80+, Safari 16+)
-- **`.zip`** — parsing pure JavaScript, tanpa library eksternal
+### Compressed Files
+- **`.gz`** — decompressed via `DecompressionStream` API (Chrome 80+, Safari 16+)
+- **`.zip`** — parsed with pure JavaScript, no external libraries required
 
-### Folder
-Drag & drop folder → semua file teks di dalamnya dibuka sebagai tab terpisah. Mendukung nested folder.
+### Folders
+Drag & drop a folder → every text file inside is opened as a separate tab. Nested folders are fully supported.
 
 ### CUCM SDI Logs
-Format log Cisco Unified Communications Manager dengan pola `|SIPT|` terdeteksi otomatis sebagai SIP.
+Cisco Unified Communications Manager log format with `|SIPT|` pattern is automatically detected as SIP.
 
 ---
 
-## 🏗 Struktur Project
+## 🏗 Project Structure
 
 ```
 logviewer/
-├── index.html      # UI + CSS + HTML komponen
+├── index.html      # UI, CSS, and HTML components
 ├── app.js          # Core: parsing, virtual scroll, search, AI plugin, IDB cache
 ├── sipflow.js      # SIP Flow Analyzer (sequence diagram)
 └── launch.sh       # macOS launcher (Chrome App Mode)
 ```
 
-### Teknologi
+### Tech Stack
 - **Pure HTML/CSS/JavaScript** — zero dependencies, zero build step
-- **Virtual DOM scrolling** — render hanya baris yang terlihat di viewport
-- **IndexedDB** — persistent cache untuk file log
-- **DecompressionStream API** — dekompresi GZ/ZIP native browser
-- **Web File API** — baca file & folder tanpa upload ke server
+- **Virtual DOM scrolling** — renders only visible rows in the viewport
+- **IndexedDB** — persistent cache for log files
+- **DecompressionStream API** — native GZ/ZIP decompression in browser
+- **Web File API** — read files & folders without uploading to a server
 
 ---
 
 ## 🔒 Privacy
 
-**100% local processing** — tidak ada data yang dikirim ke server manapun, kecuali saat menggunakan fitur AI Ask (hanya baris log yang dipilih + pertanyaan dikirim ke API provider pilihan Anda).
+**100% local processing** — no data is sent to any server, except when using the AI Ask feature (only the selected log line and your question are sent to your chosen AI provider).
 
 ---
 
 ## 📝 Changelog
 
 ### v2.0 — 2026-05-16
-- ✅ **AI Ask** plugin dengan 5 provider (DeepSeek, Groq, OpenAI, OpenRouter, Custom)
-- ✅ Test koneksi AI dengan satu klik
-- ✅ **Cache persistent** via IndexedDB — file log & settings tidak hilang saat refresh
-- ✅ Support DeepSeek R1 reasoning content
-- ✅ Banner restore cache otomatis
+- ✅ **AI Ask** plugin with 5 providers (DeepSeek, Groq, OpenAI, OpenRouter, Custom)
+- ✅ One-click connection test for AI providers
+- ✅ **Persistent cache** via IndexedDB — log files & settings survive page refresh
+- ✅ DeepSeek R1 reasoning content support
+- ✅ Auto restore banner on revisit
 
 ### v1.0
-- ✅ Virtual scrolling untuk 2M+ baris
+- ✅ Virtual scrolling for 2M+ lines
 - ✅ Multi-tab file viewer
-- ✅ Search dengan regex & case-sensitive
+- ✅ Search with regex & case-sensitive support
 - ✅ SIP Flow Analyzer (sequence diagram)
-- ✅ GZ/ZIP dekompresi native browser
+- ✅ Native GZ/ZIP decompression in browser
 - ✅ Drag & drop folder support
 
 ---
 
 ## 📄 License
 
-MIT — bebas digunakan, dimodifikasi, dan didistribusikan.
+MIT — free to use, modify, and distribute.
 
 ---
 
 <div align="center">
-  Dibuat untuk engineer yang sering berurusan dengan log<br>
-  <sub>LogVault — karena <code>grep</code> saja tidak cukup</sub>
+  Built for engineers who deal with logs every day<br>
+  <sub>LogVault — because <code>grep</code> alone is never enough</sub>
 </div>
