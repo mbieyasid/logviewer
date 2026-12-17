@@ -39,6 +39,7 @@ const state = {
   searchQuery:   '',
   searchCase:    false,
   searchRegex:   false,
+  searchAnd:     false,
   searchMatches: [],   // [{tabId, lineIdx, origIdx}]
   searchCurrent: -1,
   sidebarOpen:   true,
@@ -975,13 +976,23 @@ document.getElementById('searchInput').addEventListener('keydown', (e) => {
   }
 });
 
-function buildSearchRegex() {
+// In regex mode the whole query is one term; otherwise comma splits it into keywords.
+function getSearchTerms() {
   const q = state.searchQuery;
-  if (!q) return null;
+  if (!q) return [];
+  if (state.searchRegex) return [q];
+  return q.split(',').map(t => t.trim()).filter(Boolean);
+}
+
+// One regex that highlights every keyword (alternation). The AND/OR difference
+// is applied as a line filter in performSearch, not here.
+function buildSearchRegex() {
+  const terms = getSearchTerms();
+  if (!terms.length) return null;
   try {
     const flags = 'g' + (state.searchCase ? '' : 'i');
-    const pattern = state.searchRegex ? q : q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    return new RegExp(pattern, flags);
+    const esc = t => state.searchRegex ? t : t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp(terms.map(esc).join('|'), flags);
   } catch { return null; }
 }
 
@@ -1001,8 +1012,15 @@ function performSearch() {
   let count = 0;
   const lines = tab.filteredLines;
 
+  // AND mode: a line counts only if every keyword is present on it.
+  const terms = getSearchTerms();
+  const andRes = (state.searchAnd && !state.searchRegex && terms.length > 1)
+    ? terms.map(t => new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), state.searchCase ? '' : 'i'))
+    : null;
+
   for (let i = 0; i < lines.length && count < MAX_SEARCH_RESULTS; i++) {
     const line = lines[i];
+    if (andRes && !andRes.every(r => r.test(line.raw))) continue;
     re.lastIndex = 0;
     let m;
     let mc = 0;
@@ -1140,6 +1158,14 @@ function toggleCase() {
 function toggleRegex() {
   state.searchRegex = !state.searchRegex;
   document.getElementById('regexBtn').classList.toggle('active', state.searchRegex);
+  if (state.searchQuery) performSearch();
+}
+
+function toggleAnd() {
+  state.searchAnd = !state.searchAnd;
+  const btn = document.getElementById('andBtn');
+  btn.textContent = state.searchAnd ? 'AND' : 'OR';
+  btn.classList.toggle('active', state.searchAnd);
   if (state.searchQuery) performSearch();
 }
 

@@ -854,10 +854,11 @@
     <!-- Search -->
     <div class="search-wrap">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input id="searchInput" placeholder="Search in log... (Ctrl+F)" autocomplete="off" />
+      <input id="searchInput" placeholder="Search... use comma for multiple keywords (Ctrl+F)" autocomplete="off" />
       <span class="search-count" id="searchCount"></span>
     </div>
     <div class="option-btn" id="caseBtn" title="Case sensitive" onclick="toggleCase()">Aa</div>
+    <div class="option-btn" id="andBtn" title="Multiple keywords (comma-separated): match ANY (OR) or ALL (AND)" onclick="toggleAnd()">OR</div>
     <div class="option-btn" id="regexBtn" title="Regex" onclick="toggleRegex()">.*</div>
     <div class="search-nav">
       <button class="search-nav-btn" onclick="navigateSearch(-1)" title="Previous (Shift+Enter)">▲</button>
@@ -1169,6 +1170,42 @@
   letter-spacing: 0.8px;
   border-bottom: 1px solid var(--border);
   flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.sf-combine-toggle {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 7px;
+  border-radius: var(--radius-sm);
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--bg-hover);
+  color: var(--text-muted);
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.sf-combine-toggle:hover { border-color: var(--accent-purple); color: var(--accent-purple); }
+.sf-combine-toggle.active {
+  background: var(--accent-purple);
+  color: #fff;
+  border-color: transparent;
+}
+.sf-leg-badge {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 8px;
+  font-size: 8.5px;
+  font-weight: 700;
+  background: rgba(204,93,232,0.18);
+  color: var(--accent-purple);
 }
 .sf-call-list-body {
   flex: 1;
@@ -1478,6 +1515,16 @@
   position: relative;
   display: inline-block;
 }
+
+/* M7 — Unified view elements */
+.sf-dialog-chip:hover {
+  filter: brightness(1.25);
+  transform: translateY(-1px);
+  transition: all 0.12s;
+}
+.sf-pcol-hdr { cursor: grab; }
+.sf-pcol-hdr:active { cursor: grabbing; }
+.sf-pcol-hdr.sf-drag-over { border-left: 2px solid #cc5de8 !important; }
 </style>
 
 <div class="sf-window">
@@ -1494,7 +1541,13 @@
 
   <!-- Controls -->
   <div class="sf-controls">
-    <div class="sf-ctrl-group">
+    <div class="sf-ctrl-group" style="gap:4px;">
+      <span class="sf-ctrl-label">View</span>
+      <button class="sf-excl-btn active" id="sfViewCall"    onclick="sfSetViewMode('call')">Per-call</button>
+      <button class="sf-excl-btn"        id="sfViewUnified" onclick="sfSetViewMode('unified')">Unified</button>
+      <button class="sf-excl-btn" id="sfResetOrder" onclick="sfResetParticipantOrder()" title="Reset column order to auto" style="display:none;opacity:0.4;">&#x21BB; Reset order</button>
+    </div>
+    <div class="sf-ctrl-group" id="sfCallIdGroup">
       <span class="sf-ctrl-label">Call ID</span>
       <select class="sf-select" id="sfCallIdSelect" onchange="sfSelectCall(this.value)" style="max-width:220px;">
         <option value="">— Select a call —</option>
@@ -1525,7 +1578,13 @@
   <div class="sf-body">
     <!-- Call list -->
     <div class="sf-call-list">
-      <div class="sf-call-list-header">Detected Calls</div>
+      <div class="sf-call-list-header">
+        <span>Detected Calls</span>
+        <div class="sf-combine-toggle" id="sfCombineToggle" onclick="sfToggleCombine()"
+          title="Gabungkan beberapa Call-ID yang berhubungan (lintas MTP/CFB/trunk) menjadi satu ladder diagram berurutan waktu">
+          🔗 Combine related calls
+        </div>
+      </div>
       <div class="sf-call-list-body" id="sfCallListBody">
         <div style="padding:16px 12px;color:var(--text-muted);font-size:11px;">No SIP calls detected</div>
       </div>
