@@ -206,6 +206,12 @@ logviewer/
 
 ## 📝 Changelog
 
+### v2.1 — 2026-12-17
+- ✅ **Multi-keyword search** — comma-separated keywords with an OR/AND toggle (OR = any keyword, AND = all keywords), each keyword highlighted
+- ✅ **Unified SIP ladder** — single time-ordered diagram across calls with persistent participant columns
+- ✅ **Combine related calls** — correlate related Call-IDs into merged legs
+- ✅ Shared arrow-cell renderer, cached unified stream, and zoom/scroll fixes in the ladder view
+
 ### v2.0 — 2026-05-16
 - ✅ **AI Ask** plugin with 5 providers (DeepSeek, Groq, OpenAI, OpenRouter, Custom)
 - ✅ One-click connection test for AI providers
